@@ -1,0 +1,6 @@
+reg_no,semester,total_due_inr,paid_inr,balance_inr,status,notes,is_demo
+DIT23CS001,5,105500,60000,45500,Partially paid,,true
+DIT23CS002,5,141000,141000,0,Paid in full,Merit scholarship 10 percent tuition waiver applied,true
+DIT23CS003,5,105500,0,105500,Unpaid,Reminder sent,true
+DIT23CS004,5,87500,87500,0,Paid in full,,true
+DIT23CS005,5,149500,80000,69500,Partially paid,,true

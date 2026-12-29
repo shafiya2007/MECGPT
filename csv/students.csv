@@ -1,0 +1,7 @@
+reg_no,dept_code,name,email,batch_year,section,semester,status,hostel_block,transport_route,is_demo
+DIT23CS001,CSE,Arun Kumar R,arun.kumar@student.dit.example.edu,2023,A,5,Active,,12,true
+DIT23CS002,CSE,Priya Dharshini S,priya.dharshini@student.dit.example.edu,2023,A,5,Active,C,,true
+DIT23CS003,CSE,Mohamed Rafi A,mohamed.rafi@student.dit.example.edu,2023,A,5,Active,,7,true
+DIT23CS004,CSE,Kavya Nair M,kavya.nair@student.dit.example.edu,2023,A,5,Active,,,true
+DIT23CS005,CSE,Sathish Kumar P,sathish.kumar@student.dit.example.edu,2023,A,5,Active,A,,true
+DIT23CS006,CSE,Nithya Rajan V,nithya.rajan@student.dit.example.edu,2023,A,5,On leave,,,true

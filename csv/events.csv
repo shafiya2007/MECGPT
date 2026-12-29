@@ -1,0 +1,7 @@
+event_id,title,event_type,organizer,start_date,end_date,status,venue,is_demo
+EV-001,Pongal Celebration,Cultural,Student Council,2027-01-14,2027-01-14,Upcoming,Main Auditorium,true
+EV-002,Workshop: Building LLM Apps with RAG,Workshop,CSE Dept with Demo Labs,2027-01-10,2027-01-10,Upcoming,Seminar Hall 2,true
+EV-003,CodeSprint 2027: 24-hour Hackathon,Hackathon,CSE Dept and IEEE Student Chapter,2027-01-22,2027-01-23,Upcoming,CSE Lab Complex,true
+EV-004,Sports Day,Sports,Physical Education Dept,2027-02-18,2027-02-18,Upcoming,College Ground,true
+EV-005,TechNova 2026: National Symposium,Symposium,CSE Dept,2026-10-14,2026-10-14,Completed,Main Auditorium,true
+EV-006,Guest Lecture: Cloud-Native Systems,Seminar,Alumni Association,2026-09-05,2026-09-05,Completed,Seminar Hall 1,true

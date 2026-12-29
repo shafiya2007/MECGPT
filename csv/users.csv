@@ -1,0 +1,5 @@
+email,role,full_name,linked_id,is_demo
+admin@dit.example.edu,admin,Office Admin,ADMIN,true
+hod.cse@dit.example.edu,hod,Dr. Meenakshi Sundaram,FAC001,true
+karthik.raman@dit.example.edu,faculty,Prof. Karthik Raman,FAC002,true
+arun.kumar@student.dit.example.edu,student,Arun Kumar R,DIT23CS001,true

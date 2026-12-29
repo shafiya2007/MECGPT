@@ -1,0 +1,13 @@
+subject_code,unit_no,title,topics,hours,is_demo
+CS501,1,Relational Model and Normalization,ER model; relational model; keys; normalization 1NF to BCNF,9,true
+CS501,2,SQL,DDL; DML; joins; subqueries; views,9,true
+CS501,3,Transactions and Concurrency,ACID; concurrency control; locking; 2PL,9,true
+CS501,4,Indexing,B+ trees; hashing,9,true
+CS501,5,Advanced Topics,NoSQL basics; distributed databases; introduction to pgvector,9,true
+CS502,1,Process Management,Process states; CPU scheduling; Round Robin; SJF,10,true
+CS502,2,Memory Management,Paging; segmentation; virtual memory,10,true
+CS502,3,File Systems and I/O,File allocation; disk scheduling,10,true
+CS503,1,Requirements Engineering,SRS; use cases; requirement elicitation,9,true
+CS503,2,Software Design,UML; design patterns; testing basics,9,true
+CS504,1,Intelligent Agents,Agent types; PEAS; environments,9,true
+CS504,2,Search,Uninformed and informed search; A* search,9,true

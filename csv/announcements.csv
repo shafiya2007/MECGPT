@@ -1,0 +1,6 @@
+announcement_id,posted_on,title,audience,posted_by,is_demo
+AN-001,2026-12-22,Internal Test 2 timetable released,III CSE,Prof. Karthik Raman,true
+AN-002,2026-12-20,Semester fee deadline 15 Jan 2027,All students,Accounts Office,true
+AN-003,2026-12-19,Placement drive: Zoho and Freshworks (demo),IV CSE,Placement Cell,true
+AN-004,2026-12-18,Library closed on 25 Dec 2026,All,Librarian,true
+AN-005,2026-12-17,Attendance shortage warning for DBMS and OS,III CSE-A,Dept Office,true

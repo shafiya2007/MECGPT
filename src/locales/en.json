@@ -1,0 +1,81 @@
+{
+  "app": {
+    "name": "CampusGPT",
+    "college": "SHA College",
+    "tagline": "AI-Powered Smart College Ecosystem",
+    "demoBadge": "DEMO",
+    "demoNotice": "Fictional demo data from Demo Institute of Technology (is_demo = true)",
+    "phaseReady": "Phase 0 environment ready"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "close": "Close",
+    "search": "Search",
+    "language": "Language",
+    "english": "English",
+    "tamil": "தமிழ்",
+    "signOut": "Sign out",
+    "signIn": "Sign in",
+    "noData": "No records available yet.",
+    "permissionDenied": "Permission denied",
+    "notFound": "Not found in college records"
+  },
+  "nav": {
+    "chat": "AI Chat",
+    "dashboard": "Dashboard",
+    "academics": "Academics",
+    "profile": "Profile & Fees",
+    "faculty": "Faculty Tools",
+    "hod": "HOD Analytics",
+    "admin": "Admin Console",
+    "events": "Events",
+    "search": "Search",
+    "settings": "Settings",
+    "newChat": "New Chat"
+  },
+  "roles": {
+    "guest": "Guest",
+    "student": "Student",
+    "faculty": "Faculty",
+    "hod": "HOD",
+    "admin": "Admin"
+  },
+  "chat": {
+    "welcomeTitle": "How can I help you at SHA College today?",
+    "welcomeSubtitle": "Ask in English or Tamil. Every answer is grounded in verified college records and documents.",
+    "placeholder": "Ask about attendance, exams, fees, syllabus, or college rules...",
+    "send": "Send",
+    "sources": "Sources",
+    "thinking": "Searching verified college records...",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop",
+    "copy": "Copy",
+    "copied": "Copied",
+    "helpful": "Helpful",
+    "notHelpful": "Not helpful",
+    "dictate": "Voice input",
+    "listening": "Listening..."
+  },
+  "status": {
+    "shortage": "Shortage",
+    "ok": "On Track",
+    "paid": "Paid",
+    "partial": "Partial",
+    "unpaid": "Unpaid",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "ready": "Ready",
+    "needsOcr": "Needs OCR"
+  },
+  "privacy": {
+    "title": "Privacy & Data Protection Notice (DPDP Act, 2023)",
+    "body": "CampusGPT processes your college profile, attendance, marks, leave, and fee status solely to deliver personalized academic assistance. Personal records are scoped by Row Level Security and never shared with other students. Chat history is retained for 12 months by default.",
+    "accept": "I Understand & Accept"
+  }
+}

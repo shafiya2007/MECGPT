@@ -1,0 +1,5 @@
+assignment_code,subject_code,title,deadline,total_students,submissions,is_demo
+A-DBMS-03,CS501,Normalize a hospital management schema to BCNF,2026-12-28,58,41,true
+A-OS-02,CS502,Simulate Round Robin and SJF scheduling in C,2026-12-30,58,33,true
+A-SE-01,CS503,Prepare an SRS for a library system,2027-01-02,58,12,true
+A-AI-02,CS504,Implement A* search on a grid maze,2027-01-05,58,0,true

@@ -1,0 +1,8 @@
+subject_code,dept_code,name,credits,type,faculty_id,semester,is_demo
+CS301,CSE,Data Structures and Algorithms,4,Theory,FAC003,3,true
+CS501,CSE,Database Management Systems,4,Theory,FAC002,5,true
+CS502,CSE,Operating Systems,4,Theory,FAC004,5,true
+CS503,CSE,Software Engineering,3,Theory,FAC006,5,true
+CS504,CSE,Artificial Intelligence,3,Theory,FAC001,5,true
+CS505,CSE,Computer Networks Lab,2,Lab,FAC005,5,true
+CS506,CSE,Tamil (Semester elective),2,Language,,5,true

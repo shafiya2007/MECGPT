@@ -1,0 +1,14 @@
+{
+  "name": "campusgpt-demo-seed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed.mjs",
+    "seed:no-reset": "node seed.mjs --no-reset",
+    "ingest": "node ingest_knowledge.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}

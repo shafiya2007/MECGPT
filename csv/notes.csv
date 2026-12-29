@@ -1,0 +1,6 @@
+item_id,item_type,title,subject_code,uploaded_by,uploaded_on,file_name,is_demo
+N-001,Notes,Unit III Transactions and Concurrency Control,CS501,FAC002,2026-12-10,dbms_unit3_transactions.pdf,true
+N-002,Notes,Unit II Process Scheduling Algorithms,CS502,FAC004,2026-12-12,os_unit2_scheduling.pdf,true
+N-003,Notes,Unit I Introduction to Intelligent Agents,CS504,FAC001,2026-12-08,ai_unit1_agents.pdf,true
+P-001,Previous paper,DBMS End Semester Nov 2025,CS501,ADMIN,2026-12-01,dbms_endsem_nov2025.pdf,true
+P-002,Previous paper,OS End Semester Nov 2025,CS502,ADMIN,2026-12-01,os_endsem_nov2025.pdf,true

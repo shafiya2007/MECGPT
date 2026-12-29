@@ -1,0 +1,26 @@
+reg_no,subject_code,test_name,max_marks,score,is_demo
+DIT23CS001,CS501,Internal Test 1,50,38,true
+DIT23CS001,CS502,Internal Test 1,50,31,true
+DIT23CS001,CS503,Internal Test 1,50,36,true
+DIT23CS001,CS504,Internal Test 1,50,42,true
+DIT23CS001,CS505,Internal Test 1,50,45,true
+DIT23CS002,CS501,Internal Test 1,50,47,true
+DIT23CS002,CS502,Internal Test 1,50,44,true
+DIT23CS002,CS503,Internal Test 1,50,46,true
+DIT23CS002,CS504,Internal Test 1,50,45,true
+DIT23CS002,CS505,Internal Test 1,50,49,true
+DIT23CS003,CS501,Internal Test 1,50,24,true
+DIT23CS003,CS502,Internal Test 1,50,22,true
+DIT23CS003,CS503,Internal Test 1,50,30,true
+DIT23CS003,CS504,Internal Test 1,50,27,true
+DIT23CS003,CS505,Internal Test 1,50,33,true
+DIT23CS004,CS501,Internal Test 1,50,35,true
+DIT23CS004,CS502,Internal Test 1,50,39,true
+DIT23CS004,CS503,Internal Test 1,50,40,true
+DIT23CS004,CS504,Internal Test 1,50,36,true
+DIT23CS004,CS505,Internal Test 1,50,42,true
+DIT23CS005,CS501,Internal Test 1,50,33,true
+DIT23CS005,CS502,Internal Test 1,50,28,true
+DIT23CS005,CS503,Internal Test 1,50,34,true
+DIT23CS005,CS504,Internal Test 1,50,31,true
+DIT23CS005,CS505,Internal Test 1,50,38,true

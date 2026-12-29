@@ -1,0 +1,2 @@
+dept_code,college_code,name,established_year,hod_faculty_id,intake_per_year,is_demo
+CSE,DIT,Computer Science and Engineering,2003,FAC001,120,true

@@ -1,0 +1,5 @@
+leave_id,reg_no,leave_type,from_date,to_date,days,status,approved_by_faculty_id,is_demo
+LV-001,DIT23CS001,Medical,2026-12-02,2026-12-04,3,Approved,FAC002,true
+LV-002,DIT23CS003,Personal,2026-12-10,2026-12-10,1,Pending,,true
+LV-003,DIT23CS006,Medical,2026-12-01,2026-12-20,20,Approved,FAC003,true
+LV-004,DIT23CS004,Event - CodeSprint participation,2026-12-08,2026-12-09,2,Approved,FAC001,true

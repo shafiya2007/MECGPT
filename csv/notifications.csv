@@ -1,0 +1,5 @@
+notification_id,trigger,recipient_type,recipient_id,channel,message,scheduled_for,is_demo
+NT-001,Attendance below 75 percent,student,DIT23CS003,In app,Your attendance in OS is 67.4 percent. Please meet your class advisor.,2026-12-21 09:00,true
+NT-002,Fee due in 7 days,student,DIT23CS001,Email and in app,Balance of Rs 45500 is due on 15 Jan 2027.,2027-01-08 09:00,true
+NT-003,Assignment due in 2 days,group,III CSE-A,In app,Assignment A-SE-01 is due on 2 Jan 2027.,2026-12-31 09:00,true
+NT-004,New notes uploaded,group,III CSE-A,In app,New notes: Unit III Transactions (DBMS).,2026-12-10 10:00,true

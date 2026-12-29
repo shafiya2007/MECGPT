@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Midnight Violet SaaS tokens from docs/design/campusgpt_design_system.md (WCAG 2.2 AA) */
+:root {
+  --color-primary: #630ed4;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #7c3aed;
+  --color-on-primary-container: #ede0ff;
+  --color-secondary: #8127cf;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #9c48ea;
+  --color-on-secondary-container: #fffbff;
+  --color-tertiary: #005574;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #006e95;
+  --color-on-tertiary-container: #caeaff;
+  --color-error: #b91a24;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad7;
+  --color-on-error-container: #930013;
+  --color-success: #006c49;
+  --color-on-success: #ffffff;
+  --color-success-container: #6ffbbe;
+  --color-on-success-container: #002113;
+  --color-warning: #855300;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #ffddb8;
+  --color-on-warning-container: #2a1700;
+  --color-background: #fdf8ff;
+  --color-on-background: #1c192c;
+  --color-surface: #fdf8ff;
+  --color-surface-dim: #ddd6f1;
+  --color-surface-bright: #fdf8ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f1ff;
+  --color-surface-container: #f1ebff;
+  --color-surface-container-high: #ebe5ff;
+  --color-surface-container-highest: #e6dffa;
+  --color-on-surface: #1c192c;
+  --color-surface-variant: #e9def4;
+  --color-on-surface-variant: #4a4455;
+  --color-outline: #7b7487;
+  --color-outline-variant: #ccc3d8;
+  --color-inverse-surface: #312e42;
+  --color-inverse-on-surface: #f4eeff;
+  --color-inverse-primary: #d2bbff;
+}
+
+.dark {
+  --color-primary: #d2bbff;
+  --color-on-primary: #3f008e;
+  --color-primary-container: #7c3aed;
+  --color-on-primary-container: #ede0ff;
+  --color-secondary: #ddb7ff;
+  --color-on-secondary: #490080;
+  --color-secondary-container: #6f00be;
+  --color-on-secondary-container: #d6a9ff;
+  --color-tertiary: #7bd0ff;
+  --color-on-tertiary: #00354a;
+  --color-tertiary-container: #006e95;
+  --color-on-tertiary-container: #caeaff;
+  --color-error: #ffb3ad;
+  --color-on-error: #68000a;
+  --color-error-container: #930013;
+  --color-on-error-container: #ffdad7;
+  --color-success: #4edea3;
+  --color-on-success: #003824;
+  --color-success-container: #005236;
+  --color-on-success-container: #6ffbbe;
+  --color-warning: #ffb95f;
+  --color-on-warning: #472a00;
+  --color-warning-container: #653e00;
+  --color-on-warning-container: #ffddb8;
+  --color-background: #141123;
+  --color-on-background: #e6dffa;
+  --color-surface: #141123;
+  --color-surface-dim: #141123;
+  --color-surface-bright: #3a374b;
+  --color-surface-container-lowest: #0e0c1e;
+  --color-surface-container-low: #1c192c;
+  --color-surface-container: #201d30;
+  --color-surface-container-high: #2b273b;
+  --color-surface-container-highest: #363246;
+  --color-on-surface: #e6dffa;
+  --color-surface-variant: #4a4455;
+  --color-on-surface-variant: #ccc3d8;
+  --color-outline: #958da1;
+  --color-outline-variant: #4a4455;
+  --color-inverse-surface: #e6dffa;
+  --color-inverse-on-surface: #312e42;
+  --color-inverse-primary: #732ee4;
+}
+
+/* Dedicated Tamil script line-height (SRS NFR-LOC-02) */
+:lang(ta),
+.font-tamil {
+  font-family: "Noto Sans Tamil", "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.72;
+}
+
+/* Accessible focus rings (SRS NFR-ACC-02) */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion (SRS NFR-ACC-04) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

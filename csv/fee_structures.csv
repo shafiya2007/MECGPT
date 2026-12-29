@@ -1,0 +1,5 @@
+fee_code,component,amount_inr,due_date,applies_to,semester,is_demo
+TUI,Tuition fee,85000,2027-01-15,All students,5,true
+EXM,Examination fee,2500,2027-01-15,All students,5,true
+TRN,Transport per route,18000,2027-01-15,Students using transport,5,true
+HST,Hostel,62000,2027-01-15,Hostel residents,5,true

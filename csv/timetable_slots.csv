@@ -1,0 +1,31 @@
+class_section,day,period_no,start_time,end_time,subject_code,activity,batch,room,is_demo
+III CSE-A,Mon,1,09:00,09:50,CS501,,,,true
+III CSE-A,Tue,1,09:00,09:50,CS502,,,,true
+III CSE-A,Wed,1,09:00,09:50,CS504,,,,true
+III CSE-A,Thu,1,09:00,09:50,CS501,,,,true
+III CSE-A,Fri,1,09:00,09:50,CS503,,,,true
+III CSE-A,Mon,2,09:50,10:40,CS502,,,,true
+III CSE-A,Tue,2,09:50,10:40,CS503,,,,true
+III CSE-A,Wed,2,09:50,10:40,CS501,,,,true
+III CSE-A,Thu,2,09:50,10:40,CS504,,,,true
+III CSE-A,Fri,2,09:50,10:40,CS502,,,,true
+III CSE-A,Mon,3,10:55,11:45,CS503,,,,true
+III CSE-A,Tue,3,10:55,11:45,CS501,,,,true
+III CSE-A,Wed,3,10:55,11:45,CS502,,,,true
+III CSE-A,Thu,3,10:55,11:45,CS503,,,,true
+III CSE-A,Fri,3,10:55,11:45,CS504,,,,true
+III CSE-A,Mon,4,11:45,12:35,CS504,,,,true
+III CSE-A,Tue,4,11:45,12:35,CS506,,,,true
+III CSE-A,Wed,4,11:45,12:35,CS503,,,,true
+III CSE-A,Thu,4,11:45,12:35,CS502,,,,true
+III CSE-A,Fri,4,11:45,12:35,CS501,,,,true
+III CSE-A,Mon,5,13:25,14:15,CS505,,A,Lab 1,true
+III CSE-A,Tue,5,13:25,14:15,CS505,,A,Lab 1,true
+III CSE-A,Wed,5,13:25,14:15,,Library,,Library,true
+III CSE-A,Thu,5,13:25,14:15,,Mini project,,Project lab,true
+III CSE-A,Fri,5,13:25,14:15,,Tutorial,,Room 201,true
+III CSE-A,Mon,6,14:15,15:05,CS505,,B,Lab 1,true
+III CSE-A,Tue,6,14:15,15:05,CS505,,B,Lab 1,true
+III CSE-A,Wed,6,14:15,15:05,,Library,,Library,true
+III CSE-A,Thu,6,14:15,15:05,,Mini project,,Project lab,true
+III CSE-A,Fri,6,14:15,15:05,,Tutorial,,Room 201,true

@@ -1,0 +1,7 @@
+faculty_id,dept_code,name,email,designation,class_advisor_for,phone_masked,is_demo
+FAC001,CSE,Dr. Meenakshi Sundaram,meenakshi.sundaram@dit.example.edu,Professor and HOD,,+91 9XXXXX0001,true
+FAC002,CSE,Prof. Karthik Raman,karthik.raman@dit.example.edu,Associate Professor,III CSE-A,+91 9XXXXX0002,true
+FAC003,CSE,Ms. Anitha Selvam,anitha.selvam@dit.example.edu,Assistant Professor,II CSE-B,+91 9XXXXX0003,true
+FAC004,CSE,Mr. Vignesh Babu,vignesh.babu@dit.example.edu,Assistant Professor,III CSE-A (co-advisor),+91 9XXXXX0004,true
+FAC005,CSE,Dr. Lakshmi Narayanan,lakshmi.narayanan@dit.example.edu,Associate Professor,IV CSE-A,+91 9XXXXX0005,true
+FAC006,CSE,Ms. Divya Prakash,divya.prakash@dit.example.edu,Assistant Professor,III CSE-B,+91 9XXXXX0006,true

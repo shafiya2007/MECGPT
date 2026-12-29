@@ -1,0 +1,5 @@
+receipt_no,reg_no,paid_on,amount_inr,mode,is_demo
+RCP-2026-0101,DIT23CS001,2026-12-03,60000,Net banking,true
+RCP-2026-0102,DIT23CS002,2026-12-05,141000,UPI,true
+RCP-2026-0103,DIT23CS004,2026-11-28,87500,Debit card,true
+RCP-2026-0104,DIT23CS005,2026-12-10,80000,Bank transfer,true
