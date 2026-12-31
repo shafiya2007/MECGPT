@@ -4,6 +4,7 @@ import { useAppStore } from "@/store/useAppStore";
 import { calcAttendancePct, demoData, getVisibleAttendance } from "@/lib/demoDb";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { PermissionLock } from "@/components/ui/StateCards";
+import { KnowledgeManagementPanel } from "@/components/ui/KnowledgeManagementPanel";
 
 export function FacultyDashboardPage() {
   const {
@@ -271,6 +272,8 @@ export function FacultyDashboardPage() {
           </form>
         </section>
       </div>
+      {/* Knowledge Management Portal (Faculty Uploads -> HOD Approval -> AI Sync) */}
+      <KnowledgeManagementPanel mode="faculty" />
     </div>
   );
 }

@@ -328,6 +328,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     let aiCached: boolean | undefined;
     let aiTokens: number | undefined;
     let aiError: string | undefined;
+    let agentTrace: ChatMessage["agent_trace"];
 
     const history = latest.messages
       .filter((m) => m.session_id === sessionId && m.id !== userMsg.id)
@@ -368,6 +369,7 @@ export const useAppStore = create<AppState>((set, get) => ({
               model?: string;
               keySlot?: number;
               tokensUsed?: number;
+              agentTrace?: ChatMessage["agent_trace"];
             };
             if (json.answer?.trim()) {
               finalAnswer = json.answer.trim();
@@ -375,6 +377,7 @@ export const useAppStore = create<AppState>((set, get) => ({
               aiModel = json.model;
               aiKeySlot = json.keySlot;
               aiTokens = json.tokensUsed;
+              agentTrace = json.agentTrace;
             }
           } else {
             const errJson = (await apiRes.json().catch(() => ({}))) as { error?: string };
@@ -466,6 +469,7 @@ export const useAppStore = create<AppState>((set, get) => ({
                 keySlot?: number;
                 cached?: boolean;
                 tokensUsed?: number;
+                agentTrace?: ChatMessage["agent_trace"];
               };
               if (json.answer?.trim()) {
                 finalAnswer = json.answer.trim();
@@ -474,6 +478,7 @@ export const useAppStore = create<AppState>((set, get) => ({
                 aiKeySlot = json.keySlot;
                 aiCached = json.cached;
                 aiTokens = json.tokensUsed;
+                agentTrace = json.agentTrace;
                 if (/couldn't find sufficient information/i.test(finalAnswer)) {
                   finalNotFound = true;
                   finalSources = [];
@@ -511,13 +516,54 @@ export const useAppStore = create<AppState>((set, get) => ({
               knowledgeBase: latest.knowledgeBase,
             });
 
+            // Retrieve APPROVED & AI-indexed uploads from the Faculty & HOD Knowledge Portal
+            let portalBlocks: string[] = [];
+            let portalSources: typeof finalSources = [];
+            try {
+              const kpRes = await fetch("/api/knowledge/query", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question: trimmed, topK: 4, threshold: 0.24 }),
+              });
+              if (kpRes.ok) {
+                const kpData = (await kpRes.json()) as {
+                  chunks?: Array<{
+                    chunkId: string;
+                    title: string;
+                    category: string;
+                    deptCode: string;
+                    filename: string;
+                    pageNumber: number;
+                    version: number;
+                    updatedAt: string;
+                    text: string;
+                  }>;
+                };
+                const kpChunks = kpData.chunks ?? [];
+                portalBlocks = kpChunks.map(
+                  (c) =>
+                    `[PORTAL: ${c.title} | ${c.category} | ${c.deptCode} | v${c.version} | Updated ${String(c.updatedAt).slice(0, 10)}]\n${c.text}`,
+                );
+                portalSources = kpChunks.map((c) => ({
+                  type: "document" as const,
+                  title: `${c.title} (${c.category}, v${c.version})`,
+                  id: c.chunkId,
+                  updated_at: String(c.updatedAt).slice(0, 10),
+                  snippet: c.text.slice(0, 480),
+                }));
+              }
+            } catch {
+              // continue with existing knowledge base
+            }
+
             const contextText = [
               res.not_found ? "" : `PRE-MATCHED RECORD:\n${res.answer.slice(0, 600)}`,
+              ...portalBlocks,
               authCtx.contextText,
             ]
               .filter(Boolean)
               .join("\n\n")
-              .slice(0, 4_000);
+              .slice(0, 6_000);
 
             const apiRes = await fetch("/api/ai/chat", {
               method: "POST",
@@ -539,6 +585,7 @@ export const useAppStore = create<AppState>((set, get) => ({
                 keySlot?: number;
                 cached?: boolean;
                 tokensUsed?: number;
+                agentTrace?: ChatMessage["agent_trace"];
               };
               if (json.answer?.trim()) {
                 finalAnswer = json.answer.trim();
@@ -547,7 +594,11 @@ export const useAppStore = create<AppState>((set, get) => ({
                 aiKeySlot = json.keySlot;
                 aiCached = json.cached;
                 aiTokens = json.tokensUsed;
-                if (finalSources.length === 0 && !/not available|not found|கல்லூரிப் பதிவுகளில் இல்லை/i.test(finalAnswer)) {
+                agentTrace = json.agentTrace;
+                if (portalSources.length > 0) {
+                  finalSources = [...portalSources, ...finalSources];
+                  finalNotFound = false;
+                } else if (finalSources.length === 0 && !/not available|not found|கல்லூரிப் பதிவுகளில் இல்லை/i.test(finalAnswer)) {
                   finalSources = authCtx.sources;
                   finalNotFound = false;
                 }
@@ -581,6 +632,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       ai_cached: aiCached,
       ai_tokens: aiTokens,
       ai_error: aiError,
+      agent_trace: agentTrace,
       created_at: new Date().toISOString(),
     };
 

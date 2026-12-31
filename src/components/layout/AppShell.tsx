@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import {
   BarChart3,
   BookOpen,
+  Briefcase,
   Calendar,
   GraduationCap,
   LayoutDashboard,
@@ -40,6 +41,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/admin", labelKey: "nav.admin", icon: Shield, roles: ["admin"] },
   { to: "/events", labelKey: "nav.events", icon: Calendar, roles: ["guest", "student", "faculty", "hod", "admin"] },
   { to: "/search", labelKey: "nav.search", icon: Search, roles: ["guest", "student", "faculty", "hod", "admin"] },
+  { to: "/placement", labelKey: "Placement Hub", icon: Briefcase, roles: ["student", "faculty", "hod", "admin"] },
   { to: "/settings", labelKey: "nav.settings", icon: Settings, roles: ["student", "faculty", "hod", "admin"] },
 ];
 
@@ -81,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-surface-container-low">
+    <div className="flex h-full flex-col glass-panel-subtle">
       {/* Brand header */}
       <div className="flex items-center justify-between border-b border-outline-variant px-4 py-4">
         <div className="flex items-center gap-2.5">
@@ -231,16 +233,24 @@ export function AppShell({ children }: { children: ReactNode }) {
   ].filter(Boolean) as NavItem[];
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background text-on-surface">
+    <div className="relative flex h-screen overflow-hidden text-on-surface">
+      {/* Fixed Ambient Gradient Background (behind all content, non-interactive) */}
+      <div className="campus-ambient-bg" aria-hidden="true">
+        <div className="campus-orb campus-orb-1" />
+        <div className="campus-orb campus-orb-2" />
+        <div className="campus-orb campus-orb-3" />
+        <div className="campus-grid-overlay" />
+      </div>
+
       {/* Desktop sidebar */}
-      <aside className="hidden w-sidebar shrink-0 border-r border-outline-variant lg:block">
+      <aside className="relative z-10 hidden w-sidebar shrink-0 border-r border-outline-variant lg:block">
         {sidebarContent}
       </aside>
 
       {/* Mobile slide-over drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/60" onClick={() => setDrawerOpen(false)} />
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
           <aside className="relative z-50 h-full w-64 border-r border-outline-variant">
             {sidebarContent}
           </aside>
@@ -248,9 +258,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
 
       {/* Main area */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         {/* Top bar (mobile hamburger + demo banner) */}
-        <header className="flex h-12 shrink-0 items-center justify-between border-b border-outline-variant bg-surface-container-low px-4">
+        <header className="flex h-12 shrink-0 items-center justify-between border-b border-outline-variant glass-panel-subtle px-4">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -276,7 +286,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         {/* Mobile bottom tab bar */}
         <nav
-          className="fixed inset-x-0 bottom-0 z-30 flex h-14 items-center justify-around border-t border-outline-variant bg-surface-container-low lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 flex h-14 items-center justify-around border-t border-outline-variant glass-panel-subtle lg:hidden"
           aria-label="Mobile bottom navigation"
         >
           {mobileTabs.map((item) => {

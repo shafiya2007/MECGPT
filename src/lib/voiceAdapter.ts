@@ -21,6 +21,8 @@ interface SpeechRecognitionLike {
   maxAlternatives: number;
   start(): void;
   stop(): void;
+  abort?(): void;
+  onstart?: (() => void) | null;
   onresult: ((e: SpeechRecognitionEventLike) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
@@ -69,7 +71,10 @@ export function startVoiceDictation(
   onEnd: () => void,
 ): (() => void) | null {
   const Ctor = getSpeechRecognitionCtor();
-  if (!Ctor) return null;
+  if (!Ctor) {
+    onError("Speech recognition is not supported in this browser. Try Chrome or Edge.");
+    return null;
+  }
 
   const rec = new Ctor();
   rec.lang = language === "ta" ? "ta-IN" : "en-IN";
@@ -77,47 +82,80 @@ export function startVoiceDictation(
   rec.continuous = true;
   rec.maxAlternatives = 1;
 
-  let finalText = "";
+  let stoppedByUser = false;
+  let receivedAnyResult = false;
+  let lastEmitted = "";
 
+  // Rebuild transcript deterministically from event.results[0..length-1] so
+  // interim and final chunks never duplicate or drop words across sentences.
   rec.onresult = (event) => {
-    let interimText = "";
-    const startIdx = event.resultIndex ?? 0;
-    for (let i = startIdx; i < event.results.length; i++) {
+    receivedAnyResult = true;
+    const finalParts: string[] = [];
+    const interimParts: string[] = [];
+
+    for (let i = 0; i < event.results.length; i++) {
       const res = event.results[i];
-      const chunk = res?.[0]?.transcript ?? "";
+      const chunk = (res?.[0]?.transcript ?? "").trim();
+      if (!chunk) continue;
       if (res?.isFinal) {
-        finalText += (finalText ? " " : "") + chunk.trim();
+        finalParts.push(chunk);
       } else {
-        interimText += chunk;
+        interimParts.push(chunk);
       }
     }
-    const combined = [finalText, interimText.trim()].filter(Boolean).join(" ").trim();
-    if (combined) {
-      onResult(combined, !interimText.trim());
+
+    const isFinal = interimParts.length === 0;
+    const combined = [...finalParts, ...interimParts].join(" ").replace(/\s+/g, " ").trim();
+    const emitKey = `${isFinal}:${combined}`;
+    if (combined && emitKey !== lastEmitted) {
+      lastEmitted = emitKey;
+      onResult(combined, isFinal);
     }
   };
 
   rec.onerror = (event) => {
     const code = event.error || "unknown";
+    // Ignore expected abort when the user manually clicks stop
+    if (code === "aborted" && stoppedByUser) return;
     if (code === "not-allowed" || code === "service-not-allowed") {
       onError("Microphone permission denied. Please allow microphone access in your browser.");
+    } else if (code === "audio-capture") {
+      onError("No microphone detected. Check your audio input device.");
     } else if (code === "no-speech") {
-      onError("No speech detected. Try speaking closer to the microphone.");
+      onError("No speech detected. Speak clearly and try again.");
     } else if (code === "network") {
-      onError("Browser speech service network error.");
+      onError("Speech recognition network error. Chrome/Edge requires internet access for live dictation.");
     } else {
       onError(`Voice input error: ${code}`);
     }
   };
 
-  rec.onend = () => onEnd();
+  rec.onend = () => {
+    if (!stoppedByUser && !receivedAnyResult) {
+      // Do not auto-send or loop; cleanly release mic UI
+    }
+    onEnd();
+  };
 
-  rec.start();
+  try {
+    rec.start();
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Could not start microphone.";
+    onError(`Unable to start voice recognition: ${msg}`);
+    onEnd();
+    return null;
+  }
+
   return () => {
+    stoppedByUser = true;
     try {
       rec.stop();
     } catch {
-      // ignore if already stopped
+      try {
+        rec.abort?.();
+      } catch {
+        // ignore if already stopped
+      }
     }
   };
 }

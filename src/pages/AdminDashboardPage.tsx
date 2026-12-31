@@ -6,6 +6,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { PermissionLock } from "@/components/ui/StateCards";
 import { AiBackendSettings } from "@/components/ui/AiBackendSettings";
 import { RichTextEditor } from "@/components/ui/RichTextEditor";
+import { KnowledgeManagementPanel } from "@/components/ui/KnowledgeManagementPanel";
 import type { KnowledgeDoc } from "@/types/domain";
 
 type AdminTab = "users" | "docs" | "fees" | "audit" | "settings";
@@ -113,7 +114,9 @@ export function AdminDashboardPage() {
       </div>
 
       {tab === "docs" && (
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="space-y-6">
+          <KnowledgeManagementPanel mode="admin" />
+          <div className="grid gap-6 lg:grid-cols-2">
           <form
             onSubmit={handleDocUpload}
             className="space-y-3 rounded-md border border-outline-variant bg-surface-container p-5 text-xs"
@@ -177,6 +180,7 @@ export function AdminDashboardPage() {
               ))}
             </div>
           </div>
+        </div>
         </div>
       )}
 

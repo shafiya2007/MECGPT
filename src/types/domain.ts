@@ -79,6 +79,12 @@ export interface ChatMessage {
   ai_cached?: boolean;
   ai_tokens?: number;
   ai_error?: string;
+  agent_trace?: Array<{
+    agent: "Planner" | "Scout" | "Analyst" | "Scribe" | "Critic";
+    status: "ok" | "skipped" | "empty" | "blocked" | "error";
+    detail: string;
+    ms: number;
+  }>;
   created_at: string;
 }
 

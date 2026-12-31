@@ -15,6 +15,7 @@ import { AdminDashboardPage } from "@/pages/AdminDashboardPage";
 import { EventsPage } from "@/pages/EventsPage";
 import { GlobalSearchPage } from "@/pages/GlobalSearchPage";
 import { SettingsPage } from "@/pages/SettingsPage";
+import { PlacementPage } from "@/pages/PlacementPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -55,6 +56,7 @@ function ProtectedRoutes() {
         <Route path="/admin" element={<AdminDashboardPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/search" element={<GlobalSearchPage />} />
+        <Route path="/placement" element={<PlacementPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -116,4 +116,15 @@ describe("Acceptance tests — ALL 11 rows of csv/chat_test_questions.csv", () =
     const joke = answerCampusQuestion("Tell me a joke", "en", makeRequester("student", "DIT23CS001"), ctx);
     expect(joke.intent).toBe("casual");
   });
+
+  it("returns verified faculty directory contacts on missing college info", () => {
+    const res = answerCampusQuestion(
+      "What is the policy on losing a bus pass?",
+      "en",
+      makeRequester("student", "DIT23CS001"),
+      ctx,
+    );
+    expect(res.not_found).toBe(true);
+    expect(res.contact_suggestion).toBeTruthy();
+  });
 });

@@ -73,10 +73,18 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div className="w-full max-w-4xl grid gap-6 lg:grid-cols-2">
+    <div className="relative flex min-h-screen items-center justify-center p-4 overflow-hidden">
+      {/* Fixed Ambient Gradient Background */}
+      <div className="campus-ambient-bg" aria-hidden="true">
+        <div className="campus-orb campus-orb-1" />
+        <div className="campus-orb campus-orb-2" />
+        <div className="campus-orb campus-orb-3" />
+        <div className="campus-grid-overlay" />
+      </div>
+
+      <div className="relative z-10 w-full max-w-4xl grid gap-6 lg:grid-cols-2">
         {/* Left: Brand & Email form */}
-        <div className="rounded-lg border border-outline-variant bg-surface-container p-6 sm:p-8">
+        <div className="rounded-xl glass-panel p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-md bg-primary-container text-sm font-bold text-on-primary-container">
               SHA
@@ -154,7 +162,7 @@ export function LoginPage() {
         </div>
 
         {/* Right: Quick Demo Role Picker */}
-        <div className="rounded-lg border border-outline-variant bg-surface-container-low p-6 sm:p-8">
+        <div className="rounded-xl glass-panel p-6 sm:p-8">
           <div className="flex items-center gap-2">
             <UserCheck className="h-4 w-4 text-primary" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-on-surface">

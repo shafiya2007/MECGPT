@@ -8,6 +8,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { runPdfOcr } from "./pdfOcr.mjs";
 
 export const EMBEDDING_MODEL = "Xenova/paraphrase-multilingual-MiniLM-L12-v2";
 const TARGET_CHUNK_TOKENS = 600;
@@ -354,7 +355,25 @@ export class PdfRagStore {
     const docId = existing?.id || `pdf-${crypto.randomUUID().slice(0, 8)}`;
     const now = new Date().toISOString();
 
-    if (extracted.needsOcr) {
+    let pagesToChunk = extracted.pages;
+    let ocrUsed = false;
+    let ocrPages = 0;
+
+    if (extracted.needsOcr || extracted.pages.some((p) => (p.text || "").trim().length < 30)) {
+      try {
+        const ocrRes = await runPdfOcr(buffer, extracted.pages, { langs: "eng+tam", scale: 2.0 });
+        if (ocrRes.totalChars >= 10) {
+          pagesToChunk = ocrRes.pages;
+          ocrUsed = ocrRes.ocrPages > 0;
+          ocrPages = ocrRes.ocrPages;
+        }
+      } catch {
+        // Fall through to needs_ocr record below if OCR fails completely
+      }
+    }
+
+    const totalExtractedChars = pagesToChunk.reduce((s, p) => s + (p.text?.length || 0), 0);
+    if (totalExtractedChars < 10) {
       const docRecord = {
         id: docId,
         userId,
@@ -370,7 +389,7 @@ export class PdfRagStore {
         updatedAt: now,
         metadata: {
           sizeBytes: buffer.length,
-          totalChars: extracted.totalChars,
+          totalChars: totalExtractedChars,
         },
       };
       this.removeDocument(docId);
@@ -382,7 +401,7 @@ export class PdfRagStore {
     const rawChunks = chunkPdfPages({
       documentId: docId,
       filename: cleanName,
-      pages: extracted.pages,
+      pages: pagesToChunk,
     });
 
     if (rawChunks.length === 0) {
@@ -422,7 +441,9 @@ export class PdfRagStore {
       updatedAt: now,
       metadata: {
         sizeBytes: buffer.length,
-        totalChars: extracted.totalChars,
+        totalChars: totalExtractedChars,
+        ocrUsed,
+        ocrPages,
         avgTokensPerChunk: Math.round(
           enrichedChunks.reduce((s, c) => s + c.tokenCount, 0) / enrichedChunks.length,
         ),

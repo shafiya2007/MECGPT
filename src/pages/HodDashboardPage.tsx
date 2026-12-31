@@ -2,6 +2,7 @@ import { useAppStore } from "@/store/useAppStore";
 import { calcAttendancePct, demoData } from "@/lib/demoDb";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { PermissionLock } from "@/components/ui/StateCards";
+import { KnowledgeManagementPanel } from "@/components/ui/KnowledgeManagementPanel";
 
 export function HodDashboardPage() {
   const { user, attendance, marks, leaves, settings, updateLeaveStatus } = useAppStore();
@@ -213,6 +214,8 @@ export function HodDashboardPage() {
           </div>
         </section>
       </div>
+      {/* Knowledge Management Portal (Department Approvals & Publishing) */}
+      <KnowledgeManagementPanel mode="hod" />
     </div>
   );
 }

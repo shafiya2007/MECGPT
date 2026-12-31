@@ -131,6 +131,13 @@ export function ChatPage() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [sessionMessages.length, isThinking]);
 
+  useEffect(() => {
+    return () => {
+      stopRef.current?.();
+      stopRef.current = null;
+    };
+  }, []);
+
   const handleSubmit = async (e?: FormEvent, overrideText?: string) => {
     e?.preventDefault();
     const text = (overrideText ?? input).trim();
@@ -160,7 +167,7 @@ export function ChatPage() {
       const stopFn = startVoiceDictation(
         language,
         (transcript) => {
-          // FR-VCE-02: Populate composer so user can edit before sending (never auto-send)
+          // FR-VCE-02: Populate existing controlled composer so user can edit before sending (never auto-send)
           const prefix = baseInputRef.current;
           setInput(prefix ? `${prefix} ${transcript}` : transcript);
           setVoiceUsed(true);
@@ -168,8 +175,12 @@ export function ChatPage() {
         (errMsg) => {
           setVoiceError(errMsg);
           setVoiceState("idle");
+          stopRef.current = null;
         },
-        () => setVoiceState("idle"),
+        () => {
+          setVoiceState("idle");
+          stopRef.current = null;
+        },
       );
       stopRef.current = stopFn;
       return;
@@ -212,7 +223,7 @@ export function ChatPage() {
   return (
     <div className="flex h-full flex-col">
       {/* Live AI Backend Indicator */}
-      <div className="flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest px-4 py-1.5 text-[11px]">
+      <div className="flex items-center justify-between border-b border-outline-variant glass-panel-subtle px-4 py-1.5 text-[11px]">
         <span className="font-medium text-on-surface-variant">{backendStatus}</span>
         <span className="font-mono text-tertiary">6 KB Docs · 22 CSV Tables Grounded</span>
       </div>
@@ -259,11 +270,11 @@ export function ChatPage() {
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "user" ? (
-                  <div className="max-w-[85%] rounded-md bg-primary-container px-4 py-2.5 text-sm text-on-primary-container text-left break-words whitespace-pre-wrap">
+                  <div className="max-w-[85%] rounded-xl bg-primary-container px-4 py-2.5 text-sm text-on-primary-container shadow-lg shadow-primary-container/25 border border-white/15 text-left break-words whitespace-pre-wrap">
                     {msg.content}
                   </div>
                 ) : (
-                  <div className="w-full max-w-[92%] space-y-2.5 rounded-md border border-outline-variant bg-surface-container p-4">
+                  <div className="w-full max-w-[92%] space-y-2.5 rounded-xl glass-panel p-4">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
                         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -303,6 +314,35 @@ export function ChatPage() {
                       <p className="rounded border border-warning/40 bg-warning-container/20 px-2.5 py-1.5 text-[11px] text-warning">
                         AI fallback note: {msg.ai_error} (showing verified local college record)
                       </p>
+                    )}
+
+                    {/* MARS 5-Agent Council Trace (collapsible) */}
+                    {msg.agent_trace && msg.agent_trace.length > 0 && (
+                      <details className="rounded border border-outline-variant/60 bg-surface-container-low px-2.5 py-1.5 text-[11px]">
+                        <summary className="cursor-pointer font-mono font-semibold text-primary">
+                          MARS Council ({msg.agent_trace.map((s) => s.agent).join(" → ")})
+                        </summary>
+                        <div className="mt-1.5 space-y-1">
+                          {msg.agent_trace.map((s) => (
+                            <div key={s.agent} className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                              <span className="font-bold text-on-surface w-14">{s.agent}</span>
+                              <span
+                                className={`rounded px-1.5 py-0.5 uppercase ${
+                                  s.status === "ok"
+                                    ? "bg-success-container text-on-success-container"
+                                    : s.status === "blocked"
+                                      ? "bg-error-container text-on-error-container"
+                                      : "bg-surface-container-high text-on-surface-variant"
+                                }`}
+                              >
+                                {s.status}
+                              </span>
+                              <span className="text-on-surface-variant flex-1">{s.detail}</span>
+                              <span className="text-on-surface-variant/70">{s.ms}ms</span>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
                     )}
 
                     {/* Citations / Sources Row (FR-CHAT-07) */}
@@ -420,7 +460,7 @@ export function ChatPage() {
       </div>
 
       {/* Composer */}
-      <div className="border-t border-outline-variant bg-surface-container-low px-4 py-3 space-y-2">
+      <div className="border-t border-outline-variant glass-panel-subtle px-4 py-3 space-y-2">
         {/* Uploaded PDF RAG Document Selector Bar */}
         {(uploadedPdfs.length > 0 || pdfBusy || pdfStatus || pdfError) && (
           <div className="mx-auto max-w-3xl space-y-1.5">
@@ -429,6 +469,25 @@ export function ChatPage() {
                 <span className="text-[11px] font-semibold text-on-surface-variant mr-1">
                   PDF RAG:
                 </span>
+                {selectedPdfIds.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mr-1">
+                    {["Study Cards", "Mind Map", "Quiz"].map((modeLabel) => (
+                      <button
+                        key={modeLabel}
+                        type="button"
+                        onClick={() =>
+                          void handleSubmit(
+                            undefined,
+                            `Generate ${modeLabel} from the uploaded PDF`,
+                          )
+                        }
+                        className="rounded-full border border-tertiary/50 bg-tertiary-container/15 px-2 py-0.5 text-[10px] font-semibold text-tertiary hover:bg-tertiary-container/30"
+                      >
+                        {modeLabel}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {uploadedPdfs.map((doc) => {
                   const selected = selectedPdfIds.includes(doc.id);
                   return (

@@ -65,6 +65,27 @@ export function isCollegeQuery(text: string): boolean {
   return COLLEGE_DOMAIN_RE.test(text);
 }
 
+/**
+ * Verified faculty contact lookup from the real faculty directory (never invents names/emails).
+ */
+export function getVerifiedFacultyContact(deptCode = "CSE"): string {
+  const deptFaculty = demoData.faculty.filter(
+    (f) => f.dept_code.toUpperCase() === deptCode.toUpperCase(),
+  );
+  const hod = deptFaculty.find((f) => f.designation.toLowerCase().includes("hod")) ?? deptFaculty[0];
+  const advisor = deptFaculty.find((f) => Boolean(f.class_advisor_for));
+  const parts: string[] = [];
+  if (hod) {
+    parts.push(`${hod.name} (${hod.designation}${hod.email ? `, ${hod.email}` : ""})`);
+  }
+  if (advisor && advisor.faculty_id !== hod?.faculty_id) {
+    parts.push(
+      `${advisor.name} (${advisor.designation}, Advisor for ${advisor.class_advisor_for}${advisor.email ? `, ${advisor.email}` : ""})`,
+    );
+  }
+  return parts.join(" | ");
+}
+
 const SUBJECT_ALIASES: Record<string, string> = {
   cs501: "CS501",
   dbms: "CS501",
@@ -603,16 +624,17 @@ export function answerCampusQuestion(
     };
   }
 
-  // 6. Fallback Not-Found State (never guess!)
+  // 6. Fallback Not-Found State with verified faculty directory contacts (never guess!)
+  const verifiedContact = getVerifiedFacultyContact(user.dept_code || "CSE");
   return {
     answer:
       language === "ta"
-        ? "கோரப்பட்ட தகவல் தற்போது கல்லூரிப் பதிவுகளில் இல்லை. தயவுசெய்து உங்கள் வகுப்பு ஆலோசகர் அல்லது நிர்வாக அலுவலகத்தைத் தொடர்பு கொள்ளவும்."
-        : "This information is **not available in college records**. I do not guess dates, fees, or rules. Please contact your **Class Advisor**, **HOD (CSE)**, or the **College Admin Office**.",
+        ? "இந்தத் தகவல் கல்லூரிப் பதிவுகளில் இல்லை. தயவுசெய்து உங்கள் துறை ஆசிரியர் அல்லது துறைத் தலைவரைத் (HOD) தொடர்பு கொள்ளவும்."
+        : "I couldn't find verified information about this in the college knowledge database. Please contact your department faculty or HOD for clarification.",
     language,
     intent: "knowledge",
     not_found: true,
-    contact_suggestion: "Class Advisor / HOD CSE (hod.cse@dit.example.edu) / Admin Office",
+    contact_suggestion: verifiedContact || "Department Faculty / HOD",
     sources: [],
   };
 }
